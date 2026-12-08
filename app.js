@@ -2,12 +2,12 @@ const DB_NAME = "shop-cash-counter";
 const DB_VERSION = 1;
 const STORE = "days";
 let db;
-let activeDayKey = localDateKey(new Date());
 let selectedHistoryKey = null;
 
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(value || 0));
 const localDateKey = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+let activeDayKey = localDateKey(new Date());
 const dateFromKey = key => new Date(`${key}T12:00:00`);
 const prettyDate = (key, options={day:"numeric",month:"short",year:"numeric",weekday:"short"}) => dateFromKey(key).toLocaleDateString("en-IN",options);
 const safeText = value => String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
