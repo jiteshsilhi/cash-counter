@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "shop-cash-counter-v2";
+const CACHE_NAME = "shop-cash-counter-v3";
 
 const ASSETS = [
   "./",
