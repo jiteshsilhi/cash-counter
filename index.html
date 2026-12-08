@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shop Cash">
+  <meta name="description" content="An offline cash collection notebook for your shop.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Shop Cash Counter</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-card">
+      <div class="topline">
+        <span class="eyebrow">TODAY'S CASH COLLECTION</span>
+        <span class="offline-pill"><span class="status-dot"></span> OFFLINE READY</span>
+      </div>
+      <div id="total" class="total" aria-live="polite">₹0</div>
+      <div class="top-bottom"><span id="today-date"></span><span id="entry-count">0 entries</span></div>
+    </header>
+
+    <section class="section-head">
+      <div><h1>Cash notebook</h1><p>Tap a blank row to enter cash. Tap any entry to edit it.</p></div>
+      <button id="history-button" class="history-button" type="button">◷ History</button>
+    </section>
+
+    <section class="entries-card" aria-label="Today's cash entries">
+      <div class="column-head">
+        <span class="serial-col">NO.</span><span class="amount-col">AMOUNT (₹)</span><span class="note-col">NOTE</span><span class="action-col"></span>
+      </div>
+      <div id="entries" class="entries-list"></div>
+    </section>
+
+    <section class="entry-panel">
+      <div class="panel-title">QUICK ENTRY</div>
+      <p class="entry-hint">Tap the next empty line in the notebook. Your entry saves automatically.</p>
+      <div class="button-row">
+        <button id="clear-input" class="clear-button" type="button">Clear</button>
+        <button id="reset-day" class="reset-button" type="button">Reset today's entries</button>
+      </div>
+      <p class="privacy-note"><span>●</span> Saved only on this device. No account or internet needed.</p>
+    </section>
+  </main>
+
+  <dialog id="history-dialog" class="history-dialog">
+    <div class="dialog-head">
+      <div><span class="eyebrow dark">YOUR RECORDS</span><h2>Collection history</h2></div>
+      <button class="icon-button" id="close-history" aria-label="Close history">✕</button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </dialog>
+
+  <dialog id="day-dialog" class="day-dialog">
+    <div class="dialog-head">
+      <div><span class="eyebrow dark">DAILY STATEMENT</span><h2 id="day-title">Collection</h2></div>
+      <button class="icon-button" id="close-day" aria-label="Close details">✕</button>
+    </div>
+    <div class="day-total-card"><span>TOTAL COLLECTED</span><strong id="day-total">₹0</strong><small id="day-count">0 entries</small></div>
+    <div id="day-entries" class="day-entries"></div>
+    <button id="pdf-button" class="pdf-button" type="button">⇩ &nbsp; Print / Save daily PDF</button>
+    <p class="pdf-help">Use the Share or Print options to save the statement as a PDF.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
